@@ -1,14 +1,35 @@
 # Gastos del mes
 
-App web de una sola página para presupuestar el mes por categorías, registrar gastos y ver cuánto queda.
+Una app para separar tu sueldo apenas te lo pagan y saber, en todo momento, cuánto te queda.
 
-## Qué hace
+**Usarla:** https://osvngs.github.io/gastos-del-mes/
 
-- Ingresos del mes: sueldo líquido, otros ingresos y fecha de pago. Los gastos del mes se cuentan desde esa fecha.
-- Categorías con presupuesto y notas. Cada una se dibuja como un compartimento que se vacía al gastar.
-- Registro de gastos con monto, categoría, fecha y detalle.
-- Creación del mes siguiente: cada presupuesto parte con lo gastado, o se mantiene si no hubo gastos.
-- Modo claro y oscuro, para teléfono y computador.
+## El enfoque
+
+La idea es la de los sobres de plata. Cuando llega el sueldo, separas un monto para cada cosa: bencina, cuentas, salidas, ahorro. Esa plata deja de estar disponible, porque ya tiene un destino. Después, cada gasto se descuenta de su sobre y no del total.
+
+Un ejemplo con un sueldo de $800.000:
+
+| Qué haces | Bencina | Disponible real |
+| --- | --- | --- |
+| Te pagan el sueldo | $0 | $800.000 |
+| Separas $100.000 para bencina | $100.000 | $700.000 |
+| Echas $10.000 de bencina | $90.000 | $700.000 |
+| Gastas $95.000 más en bencina | te pasaste por $5.000 | $695.000 |
+
+Así la app responde dos preguntas distintas:
+
+- **¿Cuánto me queda para esto?** Lo dice cada categoría, que se dibuja como un compartimento que se vacía al gastar.
+- **¿Cuánto tengo libre?** Lo dice el disponible real: tus ingresos menos lo separado. Un gasto solo lo baja si te pasas de lo que habías separado, o si esa categoría no tenía plata separada.
+
+El mes parte el día en que te pagan, aunque sea a fines del mes anterior. Al crear el mes siguiente se separa lo mismo en cada categoría, o lo que gastaste donde te pasaste.
+
+## Cómo se usa
+
+1. Ingresa tu sueldo y la fecha en que te lo pagaron.
+2. En cada categoría, toca "Separar plata" y escribe el monto.
+3. Cuando pagues algo, toca "Anotar gasto" en su categoría.
+4. Cuando te paguen de nuevo, crea el mes siguiente.
 
 ## Dónde funciona
 
@@ -26,7 +47,7 @@ Los datos no están en este repositorio. La app usa tres colecciones, y un respa
 | Colección | Documento | Campos |
 | --- | --- | --- |
 | `months` | `AAAA-MM` | `sueldo`, `otros`, `desde` |
-| `items` | `{mes}_{k}` | `mes`, `k`, `orden`, `nombre`, `presupuesto`, `notas` |
+| `items` | `{mes}_{k}` | `mes`, `k`, `orden`, `nombre`, `presupuesto` (la plata separada), `notas` |
 | `movs` | id generado | `mes`, `k`, `monto`, `fecha`, `nota` |
 
 ## Diseño
