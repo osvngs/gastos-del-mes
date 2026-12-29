@@ -12,17 +12,16 @@ App web de una sola página para presupuestar el mes por categorías, registrar 
 
 ## Dónde funciona
 
-La app está hecha para correr como artifact de Claude, porque guarda los datos con `claude.use("db")`. Si abres `index.html` directamente o lo publicas en otro sitio (por ejemplo, GitHub Pages), la página carga pero no puede leer ni guardar datos. Para usarla fuera de Claude hay que reemplazar esa capa de almacenamiento.
+- **GitHub Pages o cualquier sitio estático:** los datos se guardan en el `localStorage` del navegador. No se envían a ningún servidor ni se sincronizan entre equipos. Al pie de la página se puede descargar un respaldo y cargarlo en otro navegador.
+- **Artifact de Claude:** los datos se guardan con `claude.use("db")` y siguen a la cuenta. Necesita declarar `{ "db": { "rules": [{ "path": "", "read": "admin", "write": "admin" }] } }`.
 
-El artifact necesita declarar esta capacidad:
+Las dos versiones no comparten datos entre sí.
 
-```json
-{ "db": { "rules": [{ "path": "", "read": "admin", "write": "admin" }] } }
-```
+Para activar GitHub Pages: Settings, Pages, "Deploy from a branch", rama `main`, carpeta `/ (root)`.
 
 ## Datos
 
-Los datos no están en este repositorio. La app usa tres colecciones:
+Los datos no están en este repositorio. La app usa tres colecciones, y un respaldo es un JSON con esos documentos por ruta. No subas tus respaldos aquí; `.gitignore` ya los excluye.
 
 | Colección | Documento | Campos |
 | --- | --- | --- |
